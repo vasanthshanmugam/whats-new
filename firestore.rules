@@ -40,7 +40,8 @@ service cloud.firestore {
           "dheepikar8@gmail.com",
           "bhikshapthi.pokala84@gmail.com",
           "bhikshapthi.pt@gmail.com",
-          "bikshapathi.pokala26@gmail.com"
+          "bikshapathi.pokala26@gmail.com",
+          "roshanithakre1189@gmail.com"
         ];
       allow write: if false; // only the Admin SDK (upload script) can write
     }
