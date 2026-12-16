@@ -61,7 +61,7 @@ service cloud.firestore {
         && request.resource.data.phone is string
         && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 30
         && request.resource.data.country is string && request.resource.data.country.size() <= 60
-        && request.resource.data.course in ["jmeter", "dynatrace", "loadrunner", "bundle-2", "bundle-3", "agentic-ai"]
+        && request.resource.data.course in ["jmeter-dynatrace", "neoload-dynatrace", "loadrunner-dynatrace", "bundle-2", "bundle-3", "agentic-ai"]
         && request.resource.data.experience is string && request.resource.data.experience.size() <= 30
         && request.resource.data.message is string && request.resource.data.message.size() <= 1000
         && request.resource.data.createdAt == request.time;
