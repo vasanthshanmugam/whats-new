@@ -45,5 +45,28 @@ service cloud.firestore {
         ];
       allow write: if false; // only the Admin SDK (upload script) can write
     }
+
+    // Public registration form on index.html. Anyone may submit one
+    // well-formed registration; nobody can list, edit or delete them from
+    // the browser except the site owner. View them in Firebase Console ->
+    // Firestore -> registrations, or run: node scripts/list-registrations.js
+    match /registrations/{regId} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ["name", "email", "phone", "country", "course", "experience", "message", "createdAt"])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+        && request.resource.data.email.size() <= 150
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 30
+        && request.resource.data.country is string && request.resource.data.country.size() <= 60
+        && request.resource.data.course in ["jmeter", "dynatrace", "loadrunner", "bundle-2", "bundle-3", "agentic-ai"]
+        && request.resource.data.experience is string && request.resource.data.experience.size() <= 30
+        && request.resource.data.message is string && request.resource.data.message.size() <= 1000
+        && request.resource.data.createdAt == request.time;
+      allow read: if request.auth != null && request.auth.token.email == "vasanthtce@gmail.com";
+      allow update, delete: if false;
+    }
   }
 }

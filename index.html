@@ -78,6 +78,7 @@ nav{
   max-width:600px;margin:0 auto 12px;
   line-height:1.7;
 }
+.hero .hero-cta{display:inline-block;padding:14px 32px;margin:12px 0 20px}
 .hero .tagline{
   font-size:14px;color:var(--gray);
   margin-bottom:0;
@@ -241,6 +242,71 @@ nav{
 }
 .card-note a{font-weight:700}
 
+.card-banner.purple{background:linear-gradient(135deg,#7C3AED 0%,#5B21B6 100%)}
+.card-cta.purple{background:#7C3AED;box-shadow:0 4px 16px rgba(124,58,237,0.25)}
+.card-cta.purple:hover{background:#5B21B6;color:var(--white)}
+.tab-panel.archive-panel.active{display:block}
+
+/* ─── Track record ───────────────────────────────────────────── */
+.track-record{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  margin-bottom:28px;
+}
+.track-item{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;
+  padding:20px;text-align:center;box-shadow:var(--shadow);
+}
+.track-num{font-size:30px;font-weight:800;color:var(--red);line-height:1.1}
+.track-label{font-size:13px;color:var(--gray);margin-top:4px}
+
+/* ─── Pricing ────────────────────────────────────────────────── */
+.pricing-section{padding:80px 24px;background:var(--light);border-top:1px solid var(--border)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.price-tier{
+  position:relative;background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:32px 28px;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:center;
+}
+.price-tier.best{border:2px solid var(--red);box-shadow:var(--shadow-lg)}
+.tier-flag{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--red);color:var(--white);font-size:11px;font-weight:800;
+  letter-spacing:.8px;text-transform:uppercase;padding:5px 14px;border-radius:999px;
+}
+.tier-name{font-size:15px;font-weight:700;color:var(--gray);margin-bottom:8px}
+.tier-price{font-size:36px;font-weight:800;color:var(--black);line-height:1.1}
+.tier-price span{font-size:16px;color:var(--gray);font-weight:600}
+.tier-sub{font-size:13px;color:var(--gray);margin:10px 0 24px;flex:1}
+.tier-sub strong{color:var(--green);white-space:nowrap}
+
+/* ─── Registration ───────────────────────────────────────────── */
+.register-section{padding:80px 24px;background:var(--white)}
+.register-container{max-width:760px;margin:0 auto}
+.register-form{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  box-shadow:var(--shadow);padding:32px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.register-form label{
+  display:flex;flex-direction:column;gap:6px;
+  font-size:13px;font-weight:700;color:var(--black);
+}
+.register-form .optional{font-weight:400;color:var(--gray)}
+.register-form input,.register-form select,.register-form textarea{
+  font:inherit;font-size:15px;font-weight:400;color:var(--black);
+  padding:11px 13px;border:1px solid var(--border);border-radius:10px;
+  background:var(--white);width:100%;
+}
+.register-form input:focus,.register-form select:focus,.register-form textarea:focus{
+  outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft);
+}
+.register-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.register-submit{border:none;cursor:pointer;width:100%;font-family:inherit}
+.register-submit:disabled{opacity:.6;cursor:wait}
+.form-status{font-size:14px;min-height:1em;text-align:center}
+.form-status.ok{color:var(--green);font-weight:700}
+.form-status.err{color:var(--red);font-weight:700}
+.form-privacy{font-size:12px;color:var(--gray);text-align:center}
 /* ─── About ──────────────────────────────────────────────────── */
 .about-section{padding:80px 24px}
 .about-container{max-width:1100px;margin:0 auto}
@@ -293,6 +359,12 @@ footer .footer-links a:hover{color:var(--white)}
   .about-card{flex-direction:column;text-align:center;gap:24px}
   .courses-section{padding:60px 20px}
   .about-section{padding:60px 20px}
+  .register-section{padding:60px 20px}
+  .pricing-section{padding:60px 20px}
+  .pricing-grid{grid-template-columns:1fr;gap:28px}
+  .register-form{padding:22px}
+  .form-row{grid-template-columns:1fr}
+  .track-record{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -314,6 +386,7 @@ footer .footer-links a:hover{color:var(--white)}
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#courses">Courses</a>
+      <a href="#register">Register</a>
       <a href="#about">About</a>
     </div>
     <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Toggle menu">
@@ -326,7 +399,8 @@ footer .footer-links a:hover{color:var(--white)}
 <section class="hero">
   <div class="hero-content">
     <h1>Level Up Your <span>Tech Career</span></h1>
-    <p>Hands-on training programs in Performance Testing, AI-Powered Testing, and Interview Preparation.</p>
+    <p>New hands-on trainings in Apache JMeter, Dynatrace and LoadRunner, starting January 2027.</p>
+    <a href="#register" class="card-cta red hero-cta">Register Now &rarr;</a>
     <p class="tagline">By Vasanth Shanmugam &bull; Industry Practitioner &bull; Trusted by Professionals Worldwide</p>
   </div>
 </section>
@@ -337,7 +411,7 @@ footer .footer-links a:hover{color:var(--white)}
     <div class="courses-header">
       <div class="label">Our Courses</div>
       <h2>Choose Your Learning Path</h2>
-      <p>From weekend interview prep to intensive bootcamps, find the program that fits your goals.</p>
+      <p>Three new hands-on trainings start in January 2027. Registration is open now.</p>
       <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);padding:12px 24px;border-radius:10px;margin-top:16px;font-size:14px;font-weight:600;color:#92400E">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
         All session recordings available for lifetime across all courses
@@ -345,73 +419,107 @@ footer .footer-links a:hover{color:var(--white)}
     </div>
 
     <div class="course-tabs">
-      <button class="tab-btn active" data-tab="active-courses" onclick="showCourseTab('active-courses',this)">Active Courses</button>
-      <button class="tab-btn" data-tab="completed-courses" onclick="showCourseTab('completed-courses',this)">Completed Courses</button>
+      <button class="tab-btn active" data-tab="active-courses" onclick="showCourseTab('active-courses',this)">New Trainings</button>
+      <button class="tab-btn" data-tab="archive-courses" onclick="showCourseTab('archive-courses',this)">Archive</button>
     </div>
 
     <div class="courses-grid tab-panel active" id="active-courses">
 
-      <!-- Card 1: Agentic AI with JMeter -->
+      <!-- New 1: JMeter -->
       <div class="course-card">
         <div class="card-banner red">
-          <div class="card-badge">New Batch &mdash; July 2026</div>
-          <h3>Agentic AI with Apache JMeter</h3>
-          <p>Build AI-powered performance testing pipelines from scratch using Claude AI &amp; JMeter.</p>
+          <div class="card-badge">New Batch &bull; Starts January 2027</div>
+          <h3>Apache JMeter Performance Testing</h3>
+          <p>From your first test plan to distributed load tests with live Grafana dashboards and CI/CD runs.</p>
         </div>
         <div class="card-body">
           <ul class="card-details">
-            <li>
-              <span class="icon">&#128197;</span>
-              <span><span class="highlight">July 11 &ndash; Sep 12, 2026</span></span>
-            </li>
-            <li>
-              <span class="icon">&#9200;</span>
-              <span>Sat 11 AM &ndash; 1 PM (UK) / 3:30 &ndash; 5:30 PM (IST)</span>
-            </li>
-            <li>
-              <span class="icon">&#128218;</span>
-              <span>10 Modules &bull; 20 Hours</span>
-            </li>
-            <li>
-              <span class="icon">&#127891;</span>
-              <span>Hands-on labs &amp; capstone project</span>
-            </li>
+            <li><span class="icon">&#128218;</span><span><span class="highlight">8 Weeks</span> &bull; Weekend live sessions</span></li>
+            <li><span class="icon">&#9881;</span><span>Recording, correlation, parameterization &amp; assertions</span></li>
+            <li><span class="icon">&#127760;</span><span>Web, REST API &amp; database protocols</span></li>
+            <li><span class="icon">&#128200;</span><span>Distributed testing, InfluxDB &amp; Grafana</span></li>
+            <li><span class="icon">&#128640;</span><span>JMeter in Jenkins &amp; GitHub Actions pipelines</span></li>
           </ul>
           <div class="card-price">
-            <span class="currency" style="text-decoration:line-through;color:#9CA3AF;font-size:13px">INR 20,000</span>
             <span class="currency">INR </span>
-            <span class="amount">9,999</span>
-            <span class="note">Limited offer</span>
+            <span class="amount">20,000</span>
+            <span class="note"><a href="#pricing">Save with a bundle</a></span>
           </div>
-          <a href="agentic-ai.html" class="card-cta red">View Course &rarr;</a>
+          <a href="#register" data-course="jmeter" class="card-cta red register-link">Register Now &rarr;</a>
         </div>
       </div>
 
-      <!-- Card 3: Performance Testing Interview Prep Bootcamp -->
+      <!-- New 2: Dynatrace -->
+      <div class="course-card">
+        <div class="card-banner purple">
+          <div class="card-badge">New Batch &bull; Starts January 2027</div>
+          <h3>Dynatrace for Performance Engineers</h3>
+          <p>Use APM to find out why an app is slow, not just that it's slow: traces, hotspots and root cause.</p>
+        </div>
+        <div class="card-body">
+          <ul class="card-details">
+            <li><span class="icon">&#128218;</span><span><span class="highlight">6 Weeks</span> &bull; Weekend live sessions</span></li>
+            <li><span class="icon">&#128270;</span><span>OneAgent, Smartscape &amp; distributed traces</span></li>
+            <li><span class="icon">&#128293;</span><span>Method hotspots, database &amp; service analysis</span></li>
+            <li><span class="icon">&#129302;</span><span>Davis AI problems, dashboards &amp; DQL</span></li>
+            <li><span class="icon">&#128279;</span><span>Tagging JMeter &amp; LoadRunner tests in Dynatrace</span></li>
+          </ul>
+          <div class="card-price">
+            <span class="currency">INR </span>
+            <span class="amount">20,000</span>
+            <span class="note"><a href="#pricing">Save with a bundle</a></span>
+          </div>
+          <a href="#register" data-course="dynatrace" class="card-cta purple register-link">Register Now &rarr;</a>
+        </div>
+      </div>
+
+      <!-- New 3: LoadRunner -->
+      <div class="course-card">
+        <div class="card-banner blue">
+          <div class="card-badge">New Batch &bull; Starts January 2027</div>
+          <h3>LoadRunner Professional</h3>
+          <p>Enterprise load testing end to end: VuGen scripting, Controller scenarios and Analysis reports.</p>
+        </div>
+        <div class="card-body">
+          <ul class="card-details">
+            <li><span class="icon">&#128218;</span><span><span class="highlight">8 Weeks</span> &bull; Weekend live sessions</span></li>
+            <li><span class="icon">&#9997;</span><span>VuGen scripting: Web HTTP/HTML &amp; TruClient</span></li>
+            <li><span class="icon">&#9881;</span><span>Correlation, parameterization &amp; transactions</span></li>
+            <li><span class="icon">&#127919;</span><span>Controller scenarios, goals &amp; SLAs</span></li>
+            <li><span class="icon">&#128202;</span><span>Analysis: graphs, merging &amp; result reporting</span></li>
+          </ul>
+          <div class="card-price">
+            <span class="currency">INR </span>
+            <span class="amount">20,000</span>
+            <span class="note"><a href="#pricing">Save with a bundle</a></span>
+          </div>
+          <a href="#register" data-course="loadrunner" class="card-cta blue register-link">Register Now &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab-panel archive-panel" id="archive-courses">
+
+      <div class="track-record">
+        <div class="track-item"><div class="track-num">42</div><div class="track-label">Live sessions conducted</div></div>
+        <div class="track-item"><div class="track-num">26</div><div class="track-label">Weeks of live training</div></div>
+        <div class="track-item"><div class="track-num">100%</div><div class="track-label">JMeter bootcamp delivered</div></div>
+      </div>
+
+      <div class="courses-grid">
+
+      <!-- Archive: Performance Testing Interview Prep Bootcamp -->
       <div class="course-card">
         <div class="card-banner green">
-          <div class="card-badge">In Progress &bull; Started Aug 1, 2026</div>
+          <div class="card-badge">Final weeks &bull; Aug 1 &ndash; Dec 19, 2026</div>
           <h3>Performance Testing Interview Prep Bootcamp</h3>
           <p>21-week interview-focused program: Dynatrace &amp; APM, JVM/GC internals, JMeter/LoadRunner/NeoLoad/k6 with cloud integration, mock interviews &amp; mentorship.</p>
         </div>
         <div class="card-body">
           <ul class="card-details">
-            <li>
-              <span class="icon">&#128197;</span>
-              <span><span class="highlight">Aug 1 &ndash; Dec 19, 2026</span></span>
-            </li>
-            <li>
-              <span class="icon">&#9200;</span>
-              <span>Sat 5:30&ndash;7:30 AM (UK) / 10:00 AM&ndash;12:00 PM (IST)</span>
-            </li>
-            <li>
-              <span class="icon">&#127758;</span>
-              <span>Sun 6:00&ndash;7:00 AM (UK) / 10:30&ndash;11:30 AM (IST)</span>
-            </li>
-            <li>
-              <span class="icon">&#128218;</span>
-              <span>21 Weeks &bull; 5 Phases &bull; 63 Hours</span>
-            </li>
+            <li><span class="icon">&#128197;</span><span><span class="highlight">Aug 1 &ndash; Dec 19, 2026</span></span></li>
+            <li><span class="icon">&#128218;</span><span>21 Weeks &bull; 5 Phases &bull; 63 Hours</span></li>
           </ul>
           <div class="card-progress">
             <div class="card-progress-header">
@@ -419,23 +527,16 @@ footer .footer-links a:hover{color:var(--white)}
               <span class="percent" style="color:var(--green)">62%</span>
             </div>
             <div class="card-progress-track"><div class="card-progress-fill" style="width:62%;background:var(--green)"></div></div>
-            <div class="card-progress-note">26 of 42 sessions completed &bull; Weeks 1&ndash;5 (Sat), Weeks 8&ndash;10 (Sat + Sun), Week 11 (Sun), Week 12 (Sat + Sun), Week 13 (Sat), Week 14 (Sat + Sun), Week 16 (Sat + Sun) Week 17 (Sat + Sun) &amp; Week 18 (Sat) conducted</div>
+            <div class="card-progress-note">26 of 42 sessions completed &bull; Weeks 1&ndash;5 (Sat), Weeks 8&ndash;10 (Sat + Sun), Week 11 (Sun), Week 12 (Sat + Sun), Week 13 (Sat), Week 14 (Sat + Sun), Week 16 (Sat + Sun), Week 17 (Sat + Sun) &amp; Week 18 (Sat) conducted</div>
           </div>
-          <div class="card-price">
-            <span class="currency" style="text-decoration:line-through;color:#9CA3AF;font-size:13px">INR 25,000</span>
-            <span class="currency">INR </span>
-            <span class="amount">12,999</span>
-            <span class="note">Limited offer</span>
+          <div class="card-note">
+            &#128274; Enrolled students: sign in to the course page for recordings and notes.
           </div>
           <a href="interview-prep.html" class="card-cta green">View Course &rarr;</a>
         </div>
       </div>
 
-    </div>
-
-    <div class="courses-grid tab-panel" id="completed-courses">
-
-      <!-- Card 2: JMeter Training Bootcamp (Completed) -->
+      <!-- Archive: JMeter Training Bootcamp -->
       <div class="course-card">
         <div class="card-banner blue closed">
           <div class="card-badge">&#10003; Completed &bull; Jul 11 &ndash; Aug 30, 2026</div>
@@ -444,22 +545,9 @@ footer .footer-links a:hover{color:var(--white)}
         </div>
         <div class="card-body">
           <ul class="card-details">
-            <li>
-              <span class="icon">&#128197;</span>
-              <span><span class="highlight">July 11 &ndash; Aug 30, 2026</span></span>
-            </li>
-            <li>
-              <span class="icon">&#128197;</span>
-              <span>Sat Training + Sun Reverse KT</span>
-            </li>
-            <li>
-              <span class="icon">&#128218;</span>
-              <span>Web, API &amp; RTE Protocols &bull; 16 Sessions</span>
-            </li>
-            <li>
-              <span class="icon">&#127919;</span>
-              <span><a href="jmeter-bootcamp.html#quiz" style="color:var(--blue);font-weight:600">Take the Weekly Quiz Challenges &rarr;</a></span>
-            </li>
+            <li><span class="icon">&#128197;</span><span><span class="highlight">July 11 &ndash; Aug 30, 2026</span></span></li>
+            <li><span class="icon">&#128218;</span><span>Web, API &amp; RTE Protocols &bull; 16 Sessions</span></li>
+            <li><span class="icon">&#127919;</span><span><a href="jmeter-bootcamp.html#quiz" style="color:var(--blue);font-weight:600">Take the Weekly Quiz Challenges &rarr;</a></span></li>
           </ul>
           <div class="card-progress">
             <div class="card-progress-header">
@@ -470,13 +558,114 @@ footer .footer-links a:hover{color:var(--white)}
             <div class="card-progress-note">16 of 16 sessions completed &bull; All 8 weeks conducted</div>
           </div>
           <div class="card-note">
-            &#128231; This batch is closed for new enrollment. Want to learn from the recorded sessions? Email <a href="mailto:vasanthtce@gmail.com">vasanthtce@gmail.com</a>.
+            &#128231; Want the recorded sessions? Email <a href="mailto:vasanthtce@gmail.com">vasanthtce@gmail.com</a>.
           </div>
           <a href="jmeter-bootcamp.html" class="card-cta blue">View Recordings &rarr;</a>
         </div>
       </div>
 
+      <!-- Archive: Agentic AI with JMeter -->
+      <div class="course-card">
+        <div class="card-banner red closed">
+          <div class="card-badge">Archived &bull; Jul 11 &ndash; Sep 12, 2026</div>
+          <h3>Agentic AI with Apache JMeter</h3>
+          <p>Build AI-powered performance testing pipelines from scratch using Claude AI &amp; JMeter.</p>
+        </div>
+        <div class="card-body">
+          <ul class="card-details">
+            <li><span class="icon">&#128197;</span><span><span class="highlight">July 11 &ndash; Sep 12, 2026</span></span></li>
+            <li><span class="icon">&#128218;</span><span>10 Modules &bull; 20 Hours</span></li>
+            <li><span class="icon">&#127891;</span><span>Hands-on labs &amp; capstone project</span></li>
+          </ul>
+          <div class="card-note">
+            &#128231; Interested in a future batch? Pick it in the <a href="#register" class="register-link" data-course="agentic-ai">registration form</a>.
+          </div>
+          <a href="agentic-ai.html" class="card-cta red">View Course &rarr;</a>
+        </div>
+      </div>
+
+      </div>
     </div>
+  </div>
+</section>
+
+<!-- ─── Pricing ──────────────────────────────────────────────── -->
+<section class="pricing-section" id="pricing">
+  <div class="courses-container">
+    <div class="courses-header" style="margin-bottom:36px">
+      <div class="label">Fees</div>
+      <h2>Simple Bundle Pricing</h2>
+      <p>Pick one training or combine them. The more you take, the more you save.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-tier">
+        <div class="tier-name">Any 1 training</div>
+        <div class="tier-price"><span>INR</span> 20,000</div>
+        <div class="tier-sub">JMeter, Dynatrace or LoadRunner</div>
+        <a href="#register" class="card-cta red register-link tier-cta">Choose 1 Training</a>
+      </div>
+      <div class="price-tier">
+        <div class="tier-name">Any 2 trainings</div>
+        <div class="tier-price"><span>INR</span> 35,000</div>
+        <div class="tier-sub">INR 17,500 per training &bull; <strong>Save INR 5,000</strong></div>
+        <a href="#register" data-course="bundle-2" class="card-cta red register-link tier-cta">Choose 2 Trainings</a>
+      </div>
+      <div class="price-tier best">
+        <div class="tier-flag">Best Value</div>
+        <div class="tier-name">All 3 trainings</div>
+        <div class="tier-price"><span>INR</span> 40,000</div>
+        <div class="tier-sub">JMeter + Dynatrace + LoadRunner &bull; <strong>Save INR 20,000</strong></div>
+        <a href="#register" data-course="bundle-3" class="card-cta red register-link tier-cta">Get All 3</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Registration ─────────────────────────────────────────── -->
+<section class="register-section" id="register">
+  <div class="register-container">
+    <div class="courses-header" style="margin-bottom:32px">
+      <div class="label">Registration</div>
+      <h2>Reserve Your Seat</h2>
+      <p>Fill in your details and we'll email you the batch dates, timings and payment details within 2 working days.</p>
+    </div>
+    <form id="registerForm" class="register-form" novalidate>
+      <div class="form-row">
+        <label>Full name<input name="name" type="text" required maxlength="100" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+      </div>
+      <div class="form-row">
+        <label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="+91 98765 43210"></label>
+        <label>Country<input name="country" type="text" maxlength="60" autocomplete="country-name"></label>
+      </div>
+      <div class="form-row">
+        <label>Training
+          <select name="course" required>
+            <option value="">Choose a training</option>
+            <option value="jmeter">Apache JMeter Performance Testing &mdash; INR 20,000</option>
+            <option value="dynatrace">Dynatrace for Performance Engineers &mdash; INR 20,000</option>
+            <option value="loadrunner">LoadRunner Professional &mdash; INR 20,000</option>
+            <option value="bundle-2">Any 2 trainings &mdash; INR 35,000 (tell us which below)</option>
+            <option value="bundle-3">All 3 trainings &mdash; INR 40,000</option>
+            <option value="agentic-ai">Agentic AI with JMeter (future batch)</option>
+          </select>
+        </label>
+        <label>Years of experience
+          <select name="experience">
+            <option value="">Select</option>
+            <option>Fresher</option>
+            <option>1&ndash;3 years</option>
+            <option>3&ndash;6 years</option>
+            <option>6+ years</option>
+          </select>
+        </label>
+      </div>
+      <label>Anything we should know? <span class="optional">(optional)</span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      <input name="website" type="text" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="card-cta red register-submit">Submit Registration</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+      <p class="form-privacy">Your details are used only to contact you about this training.</p>
+    </form>
   </div>
 </section>
 
@@ -487,6 +676,61 @@ function showCourseTab(id, btn){
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
 }
+document.querySelectorAll('.register-link').forEach(function(a){
+  a.addEventListener('click', function(){
+    var sel = document.querySelector('#registerForm select[name=course]');
+    if (a.dataset.course) sel.value = a.dataset.course;
+  });
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyB2DSbIl6Jpt81hySqFna_NC5gplh4LnCY",
+  authDomain: "interview-bootcamp-b5035.firebaseapp.com",
+  projectId: "interview-bootcamp-b5035",
+});
+const db = getFirestore(app);
+
+const form = document.getElementById('registerForm');
+const status = document.getElementById('formStatus');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  status.className = 'form-status';
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+  const f = new FormData(form);
+  if (f.get('website')) return; // bot trap
+  const btn = form.querySelector('button');
+  btn.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    await addDoc(collection(db, 'registrations'), {
+      name: f.get('name').trim(),
+      email: f.get('email').trim(),
+      phone: f.get('phone').trim(),
+      country: (f.get('country') || '').trim(),
+      course: f.get('course'),
+      experience: f.get('experience') || '',
+      message: (f.get('message') || '').trim(),
+      createdAt: serverTimestamp(),
+    });
+    form.reset();
+    status.textContent = "Thank you! You're registered. We'll email you the batch details shortly.";
+    status.classList.add('ok');
+  } catch (err) {
+    console.error(err);
+    status.innerHTML = 'Sorry, that didn’t go through. Please try again or email <a href="mailto:vasanthtce@gmail.com">vasanthtce@gmail.com</a>.';
+    status.classList.add('err');
+  } finally {
+    btn.disabled = false;
+  }
+});
 </script>
 
 <!-- ─── About ────────────────────────────────────────────────── -->
