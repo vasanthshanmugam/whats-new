@@ -212,6 +212,11 @@ nav{
 .card-cta.green{background:var(--green);box-shadow:0 4px 16px rgba(5,150,105,0.25)}
 .card-cta.green:hover{background:#047857;color:var(--white)}
 
+.card-outline{
+  display:block;text-align:center;padding:12px;margin-bottom:10px;border-radius:10px;
+  font-size:14px;font-weight:700;color:var(--black);border:1px solid var(--border);
+}
+.card-outline:hover{border-color:var(--black);text-decoration:none}
 /* ─── Course Tabs ────────────────────────────────────────────── */
 .course-tabs{
   display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
@@ -445,6 +450,7 @@ footer .footer-links a:hover{color:var(--white)}
             <span class="amount">20,000</span>
             <span class="note"><a href="#pricing">Save with a bundle</a></span>
           </div>
+          <a href="jmeter-dynatrace.html" class="card-outline">View Full Syllabus &rarr;</a>
           <a href="#register" data-course="jmeter-dynatrace" class="card-cta red register-link">Register Now &rarr;</a>
         </div>
       </div>
@@ -469,6 +475,7 @@ footer .footer-links a:hover{color:var(--white)}
             <span class="amount">20,000</span>
             <span class="note"><a href="#pricing">Save with a bundle</a></span>
           </div>
+          <a href="neoload-dynatrace.html" class="card-outline">View Full Syllabus &rarr;</a>
           <a href="#register" data-course="neoload-dynatrace" class="card-cta purple register-link">Register Now &rarr;</a>
         </div>
       </div>
@@ -493,6 +500,7 @@ footer .footer-links a:hover{color:var(--white)}
             <span class="amount">20,000</span>
             <span class="note"><a href="#pricing">Save with a bundle</a></span>
           </div>
+          <a href="loadrunner-dynatrace.html" class="card-outline">View Full Syllabus &rarr;</a>
           <a href="#register" data-course="loadrunner-dynatrace" class="card-cta blue register-link">Register Now &rarr;</a>
         </div>
       </div>
@@ -676,6 +684,11 @@ function showCourseTab(id, btn){
   document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
   btn.classList.add('active');
 }
+(function(){
+  var c = new URLSearchParams(location.search).get('course');
+  var sel = document.querySelector('#registerForm select[name=course]');
+  if (c && sel.querySelector('option[value="' + c.replace(/[^a-z0-9-]/g,'') + '"]')) sel.value = c;
+})();
 document.querySelectorAll('.register-link').forEach(function(a){
   a.addEventListener('click', function(){
     var sel = document.querySelector('#registerForm select[name=course]');

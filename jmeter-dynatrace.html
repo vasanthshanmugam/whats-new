@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMeter + Dynatrace Course Outline | Vasanth Tech Talk</title>
+<meta name="description" content="Script and run load tests in Apache JMeter, then use Dynatrace to find exactly why the application slows down.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#CC1418;--accent-dark:#A8111A;
+  --red:#CC1418;--black:#1A1A1A;--gray:#6B7280;--light:#F3F4F6;--white:#FFFFFF;
+  --border:#E5E7EB;--green:#059669;
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,sans-serif;color:var(--black);background:var(--white);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-name{font-size:14px;font-weight:800;color:var(--red)}
+.nav-back{font-size:14px;font-weight:600;color:var(--gray)}
+.hero{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);color:var(--white);padding:64px 24px 56px}
+.hero-inner{max-width:1000px;margin:0 auto}
+.badge{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.15;margin-bottom:12px}
+.hero p.lead{font-size:18px;opacity:.92;max-width:680px;margin-bottom:28px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
+.fact{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 16px;font-size:14px}
+.fact strong{display:block;font-size:16px}
+.btn{display:inline-block;padding:14px 30px;border-radius:10px;font-size:15px;font-weight:700;background:var(--white);color:var(--accent-dark)}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.solid{background:var(--accent);color:var(--white)}
+section{padding:64px 24px}
+section.alt{background:var(--light)}
+.wrap{max-width:1000px;margin:0 auto}
+.label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+h2{font-size:clamp(24px,3.5vw,32px);font-weight:800;margin-bottom:24px}
+.included{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.inc{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.inc .ico{font-size:24px}
+.inc h3{font-size:16px;margin:6px 0 4px}
+.inc p{font-size:14px;color:var(--gray)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px}
+.box h3{font-size:17px;margin-bottom:12px}
+.box ul{padding-left:20px}
+.box li{font-size:14.5px;margin-bottom:8px}
+.week{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 26px;margin-bottom:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:84px 1fr;gap:20px}
+.wk-num{background:var(--accent);color:var(--white);border-radius:12px;text-align:center;padding:12px 0;align-self:start}
+.wk-num span{display:block;font-size:11px;font-weight:700;letter-spacing:1px;opacity:.85}
+.wk-num strong{font-size:28px;line-height:1}
+.week h3{font-size:18px;margin-bottom:10px}
+.week ul{padding-left:20px;margin-bottom:14px}
+.week li{font-size:14.5px;margin-bottom:5px}
+.lab{background:var(--light);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:14px}
+.lab strong{color:var(--accent-dark)}
+.price-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.tier{flex:1 1 200px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center}
+.tier.best{border:2px solid var(--accent)}
+.tier .n{font-size:14px;color:var(--gray);font-weight:700}
+.tier .p{font-size:28px;font-weight:800}
+.tier .s{font-size:13px;color:var(--green);font-weight:700}
+.cta{text-align:center}
+.cta p{color:var(--gray);margin-bottom:20px}
+footer{background:var(--black);color:rgba(255,255,255,.6);padding:32px 24px;text-align:center;font-size:13px}
+footer a{color:rgba(255,255,255,.8)}
+@media(max-width:768px){
+  .included{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr;gap:12px;padding:20px}
+  .wk-num{display:flex;gap:8px;align-items:baseline;justify-content:center;padding:8px 0}
+  .wk-num strong{font-size:20px}
+  section{padding:48px 16px}
+  .hero{padding:48px 16px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#CC1418"/><path d="M8 10h5l5 12L23 10h5L20 28h-4L8 10z" fill="white"/><path d="M14 18h8v2.5h-8z" fill="white" opacity=".7"/></svg>
+      <span class="logo-name">Vasanth Tech Talk</span>
+    </a>
+    <a href="index.html#courses" class="nav-back">&larr; All courses</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="badge">New Batch &bull; Starts Saturday, December 26, 2026</div>
+    <h1>JMeter + Dynatrace</h1>
+    <p class="lead">Script and run load tests in Apache JMeter, then use Dynatrace to find exactly why the application slows down.</p>
+    <div class="facts">
+      <div class="fact"><strong>8 weeks</strong>Weekend live sessions</div>
+      <div class="fact"><strong>8 labs + capstone</strong>Hands-on every week</div>
+      <div class="fact"><strong>Lifetime</strong>Session recordings</div>
+      <div class="fact"><strong>INR 20,000</strong>Or save with a bundle</div>
+    </div>
+    <a href="index.html?course=jmeter-dynatrace#register" class="btn">Register Now &rarr;</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="label">What you get</div>
+    <h2>Everything included in your fee</h2>
+    <div class="included">
+      <div class="inc"><div class="ico">&#127909;</div><h3>Live weekend sessions</h3><p>8 weeks of instructor-led classes with time for questions.</p></div>
+      <div class="inc"><div class="ico">&#128190;</div><h3>Lifetime recordings</h3><p>Every session recorded and yours to rewatch at any time.</p></div>
+      <div class="inc"><div class="ico">&#128187;</div><h3>Hands-on labs every week</h3><p>You build and run real tests, not just watch slides.</p></div>
+      <div class="inc"><div class="ico">&#127942;</div><h3>Capstone project</h3><p>A complete test and diagnosis you can talk through in interviews.</p></div>
+      <div class="inc"><div class="ico">&#128172;</div><h3>Interview preparation</h3><p>Common interview questions for each topic, discussed in class.</p></div>
+      <div class="inc"><div class="ico">&#129309;</div><h3>Doubt-clearing support</h3><p>Ask questions between sessions while the course runs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap two">
+    <div class="box">
+      <h3>Who this course is for</h3>
+      <ul>
+        <li>Manual or automation testers moving into performance testing</li>
+        <li>Performance testers who know JMeter basics but stop at the response-time graph</li>
+        <li>Developers and SREs who need to load test and diagnose their own services</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>What you need before you start</h3>
+      <ul>
+        <li>Comfortable using a computer and a web browser; no coding background required</li>
+        <li>A laptop with 8 GB RAM (16 GB recommended) and Java 17 or later</li>
+        <li>Apache JMeter is free; Dynatrace labs use a free trial environment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">Course outline</div>
+    <h2>Week-by-week syllabus</h2>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>1</strong></div>
+      <div>
+        <h3>Performance Testing Foundations &amp; JMeter Setup</h3>
+        <ul>
+        <li>Load, stress, spike, soak and capacity tests: when to run each</li>
+        <li>Core KPIs: response time, throughput, error rate, percentiles (90th/95th/99th)</li>
+        <li>Concurrent vs active users, think time and Little's Law</li>
+        <li>Installing JMeter and plugins; anatomy of a test plan</li>
+        <li>Thread groups, samplers, listeners and the order JMeter runs things</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Build and run your first HTTP test plan against a demo web app.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>2</strong></div>
+      <div>
+        <h3>Scripting Real User Journeys</h3>
+        <ul>
+        <li>HTTP(S) Test Script Recorder and browser proxy setup</li>
+        <li>HTTP Request Defaults, Cookie, Cache and Header Managers</li>
+        <li>Transaction Controllers to measure business steps</li>
+        <li>Logic controllers: If, Loop, While, Once Only, Throughput</li>
+        <li>Timers and realistic think time</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Record a full e-commerce journey (browse, search, add to cart, checkout) and clean it up.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>3</strong></div>
+      <div>
+        <h3>Correlation, Parameterization &amp; Assertions</h3>
+        <ul>
+        <li>Why recorded scripts fail on replay: dynamic values and session IDs</li>
+        <li>Regular Expression, JSON, XPath and Boundary Extractors</li>
+        <li>CSV Data Set Config for unique users and test data</li>
+        <li>JMeter functions and variables: __Random, __time, __UUID, properties</li>
+        <li>Response, Duration and JSON assertions to catch silent failures</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Make the checkout script replay correctly for 100 different users.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>4</strong></div>
+      <div>
+        <h3>Workload Modelling &amp; Test Execution</h3>
+        <ul>
+        <li>Building a workload model from production traffic and business targets</li>
+        <li>Concurrency and Arrivals thread groups; Throughput Shaping Timer</li>
+        <li>Running in non-GUI mode and generating the HTML dashboard report</li>
+        <li>Distributed testing with multiple load generators</li>
+        <li>REST API and database (JDBC) testing</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Run a 30-minute load test that hits a target transactions-per-second rate and read the HTML report.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>5</strong></div>
+      <div>
+        <h3>Live Monitoring &amp; CI/CD</h3>
+        <ul>
+        <li>Backend Listener to InfluxDB, with live Grafana dashboards</li>
+        <li>Running JMeter from Jenkins and GitHub Actions</li>
+        <li>Pass/fail thresholds so a slow build fails automatically</li>
+        <li>Storing scripts in Git and parameterizing environments</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Wire a JMeter test into a CI pipeline that publishes results to Grafana.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>6</strong></div>
+      <div>
+        <h3>Dynatrace Foundations: Seeing Inside the Application</h3>
+        <ul>
+        <li>How APM differs from load-tool metrics: client-side vs server-side response time</li>
+        <li>OneAgent, ActiveGate and how Dynatrace discovers hosts, processes and services</li>
+        <li>Smartscape topology: following a request from browser to database</li>
+        <li>Distributed traces (PurePaths): reading a single slow request end to end</li>
+        <li>Service flow, response-time hotspots and the services view</li>
+        <li>Davis AI problems: how root cause is detected and how far to trust it</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Explore a live Dynatrace environment: trace a slow checkout request to the exact method and SQL statement.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>7</strong></div>
+      <div>
+        <h3>Connecting JMeter to Dynatrace</h3>
+        <ul>
+        <li>Tagging every JMeter request with the x-dynatrace-test header (test name, step, virtual user)</li>
+        <li>Creating request attributes in Dynatrace to filter traces by test step</li>
+        <li>Isolating load-test traffic from real-user traffic</li>
+        <li>Comparing two test runs side by side in Dynatrace</li>
+        <li>Using Dynatrace metrics as pass/fail criteria in the pipeline</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Run the checkout test and jump from a slow JMeter transaction straight to its server-side traces.</div>
+      </div>
+    </div>
+    <div class="week">
+      <div class="wk-num"><span>WEEK</span><strong>8</strong></div>
+      <div>
+        <h3>Bottleneck Analysis &amp; Capstone Project</h3>
+        <ul>
+        <li>CPU, memory and garbage-collection analysis for JVM and .NET processes</li>
+        <li>Database analysis: slow statements, connection-pool exhaustion, N+1 queries</li>
+        <li>Thread pools, locks and external-call (third-party) latency</li>
+        <li>Method hotspots and code-level diagnostics</li>
+        <li>Dashboards and Notebooks with DQL to compare a test run against a baseline</li>
+        <li>Writing a performance test report that developers and managers can act on</li>
+        </ul>
+        <div class="lab"><strong>Lab:</strong> Capstone: plan, script and run a full load test, diagnose the bottlenecks in Dynatrace and present your findings as a final report.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="label">By the end of the course</div>
+    <h2>You will be able to</h2>
+    <div class="box">
+      <ul>
+        <li>Plan a performance test: workload model, test types and success criteria</li>
+        <li>Script, correlate and parameterize realistic user journeys in JMeter</li>
+        <li>Design and run load scenarios and read the results with confidence</li>
+        <li>Tag JMeter test traffic in Dynatrace and trace slow transactions to the code or query behind them</li>
+        <li>Diagnose common bottlenecks: CPU, memory/GC, database, thread pools and external calls</li>
+        <li>Present findings in a clear performance report and explain them in interviews</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cta">
+    <div class="label">Fees</div>
+    <h2>Simple bundle pricing</h2>
+    <div class="price-row">
+      <div class="tier"><div class="n">This course</div><div class="p">INR 20,000</div></div>
+      <div class="tier"><div class="n">Any 2 courses</div><div class="p">INR 35,000</div><div class="s">Save INR 5,000</div></div>
+      <div class="tier best"><div class="n">All 3 courses</div><div class="p">INR 40,000</div><div class="s">Save INR 20,000</div></div>
+    </div>
+    <p>Register now and we'll email you the session timings and payment details within 2 working days.</p>
+    <a href="index.html?course=jmeter-dynatrace#register" class="btn solid">Reserve Your Seat &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <p><a href="index.html">Vasanth Tech Talk</a> &bull; Where Technology Meets Career Growth</p>
+  <p style="margin-top:8px">Questions? Email <a href="mailto:vasanthtce@gmail.com">vasanthtce@gmail.com</a></p>
+</footer>
+</body>
+</html>
